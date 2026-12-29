@@ -59,7 +59,7 @@ OPTIONS:
   -V, --version                Show version
 ```
 
-## Configuration File
+## Configuration & Logs
 
 Settings are saved automatically to `%APPDATA%\cafinator\config.toml` (accessible via **Right-click → Open Config File**):
 
@@ -69,3 +69,6 @@ default_duration_minutes = 60
 preset_minutes = [15, 30, 60, 120, 240, 480]
 start_active = false
 ```
+
+Diagnostic logs and panic reports are written to `%APPDATA%\cafinator\cafinator.log` (accessible via **Right-click → Open Log File**).
+

@@ -4,6 +4,7 @@ mod cli;
 mod config;
 mod duration;
 mod icon;
+mod logger;
 mod power;
 mod state;
 
@@ -20,9 +21,12 @@ use state::CaffeineState;
 use std::time::{Duration, Instant};
 
 fn main() {
+    logger::install_panic_hook();
+
     let cli = match CliOptions::parse(std::env::args()) {
         Ok(opts) => opts,
         Err(err) => {
+            logger::error(&format!("Invalid CLI arguments: {}", err));
             #[cfg(windows)]
             win_dialog::show_error("Cafinator — Invalid Arguments", &err);
             #[cfg(not(windows))]
@@ -33,7 +37,7 @@ fn main() {
 
     if cli.show_help {
         #[cfg(windows)]
-        win_dialog::show_error("Cafinator — Help", CliOptions::help_text());
+        win_dialog::show_info("Cafinator — Help", CliOptions::help_text());
         #[cfg(not(windows))]
         print!("{}", CliOptions::help_text());
         return;
@@ -42,7 +46,7 @@ fn main() {
     if cli.show_version {
         let ver = format!("cafinator {}", env!("CARGO_PKG_VERSION"));
         #[cfg(windows)]
-        win_dialog::show_error("Cafinator — Version", &ver);
+        win_dialog::show_info("Cafinator — Version", &ver);
         #[cfg(not(windows))]
         println!("{}", ver);
         return;
