@@ -1,6 +1,6 @@
 # cafinator
 
-A lightweight, native Windows system tray application written in Rust that prevents your PC from going to sleep or standby — inspired by the **Caffeine - Keep Awake** Chrome extension.
+A lightweight, native Windows system tray application written in Rust that prevents your PC from going to sleep or standby
 
 ## Features
 
