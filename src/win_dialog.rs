@@ -23,7 +23,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 const EDIT_ID: usize = 101;
-const DLG_CLASS: &str = "CaffeineDurationDialogClass";
+const DLG_CLASS: &str = "CafinatorDurationDialogClass";
 
 struct DialogState {
     done: bool,

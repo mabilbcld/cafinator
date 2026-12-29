@@ -1,4 +1,4 @@
-# caffeine-rs
+# cafinator
 
 A lightweight, native Windows system tray application written in Rust that prevents your PC from going to sleep or standby — inspired by the **Caffeine - Keep Awake** Chrome extension.
 
@@ -29,7 +29,7 @@ Install the [Rust toolchain](https://rustup.rs/), then run:
 cargo build --release
 ```
 
-The standalone executable will be at `target\release\caffeine-rs.exe`.
+The standalone executable will be at `target\release\cafinator.exe`.
 
 ## Cross-Compiling from Linux
 
@@ -40,14 +40,14 @@ CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=x86_64-w64-mingw32-gcc \
   cargo build --release --target x86_64-pc-windows-gnu
 ```
 
-The standalone Windows executable will be at `target/x86_64-pc-windows-gnu/release/caffeine-rs.exe`.
+The standalone Windows executable will be at `target/x86_64-pc-windows-gnu/release/cafinator.exe`.
 
 ## Command-Line Options
 
 You can also create Windows shortcuts with CLI flags:
 
 ```text
-caffeine-rs [OPTIONS]
+cafinator [OPTIONS]
 
 OPTIONS:
   -a, --start-active           Start with keep-awake enabled immediately
@@ -61,7 +61,7 @@ OPTIONS:
 
 ## Configuration File
 
-Settings are saved automatically to `%APPDATA%\caffeine-rs\config.toml` (accessible via **Right-click → Open Config File**):
+Settings are saved automatically to `%APPDATA%\cafinator\config.toml` (accessible via **Right-click → Open Config File**):
 
 ```toml
 mode = "display"

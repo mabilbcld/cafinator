@@ -83,9 +83,9 @@ impl CliOptions {
     }
 
     pub fn help_text() -> &'static str {
-        "caffeine-rs - Windows system tray keep-awake utility\n\n\
+        "cafinator - Windows system tray keep-awake utility\n\n\
          USAGE:\n\
-         \tcaffeine-rs [OPTIONS]\n\n\
+         \tcafinator [OPTIONS]\n\n\
          OPTIONS:\n\
          \t-a, --start-active           Start with keep-awake enabled immediately\n\
          \t-m, --minutes <N>            Start active for N minutes (0 = indefinite)\n\
@@ -104,7 +104,7 @@ mod tests {
     #[test]
     fn parses_cli_flags() {
         let opts = CliOptions::parse([
-            "caffeine-rs",
+            "cafinator",
             "--duration",
             "1h 30m",
             "--mode",
@@ -119,13 +119,13 @@ mod tests {
 
     #[test]
     fn parses_minutes_zero_as_indefinite() {
-        let opts = CliOptions::parse(["caffeine-rs", "-m", "0"]).unwrap();
+        let opts = CliOptions::parse(["cafinator", "-m", "0"]).unwrap();
         assert!(opts.start_active);
         assert_eq!(opts.duration_override, Some(None));
     }
 
     #[test]
     fn rejects_invalid_mode() {
-        assert!(CliOptions::parse(["caffeine-rs", "--mode", "turbo"]).is_err());
+        assert!(CliOptions::parse(["cafinator", "--mode", "turbo"]).is_err());
     }
 }

@@ -341,8 +341,8 @@ impl AppRuntime {
 pub fn run(initial_state: CaffeineState) -> Result<(), String> {
     unsafe {
         let hinstance = GetModuleHandleW(ptr::null());
-        let class_name = to_wide("CaffeineRSTrayWindowClass");
-        let window_title = to_wide("Caffeine-RS");
+        let class_name = to_wide("CafinatorTrayWindowClass");
+        let window_title = to_wide("Cafinator");
 
         let wc = WNDCLASSW {
             style: 0,
@@ -422,7 +422,7 @@ fn handle_command(cmd: usize) {
     // Actions that open modal dialogs must run outside the RUNTIME RefCell borrow
     if cmd == CMD_CUSTOM_DURATION {
         let input = win_dialog::prompt_duration(
-            "Caffeine — Keep Awake For",
+            "Cafinator — Keep Awake For",
             "Enter duration (e.g. 30, 45m, 1h 30m, 2h, or 0 for indefinite):",
             "30m",
         );
@@ -461,7 +461,7 @@ fn handle_command(cmd: usize) {
                 .unwrap_or_else(|| "60m".to_string())
         });
         let input = win_dialog::prompt_duration(
-            "Caffeine — Default Click Duration",
+            "Cafinator — Default Click Duration",
             "Enter default duration for left-click (e.g. 30m, 2h, or 0 for indefinite):",
             &initial,
         );

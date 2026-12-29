@@ -27,7 +27,7 @@ impl Default for AwakeMode {
     }
 }
 
-/// Persistent user configuration stored in `%APPDATA%\caffeine-rs\config.toml`.
+/// Persistent user configuration stored in `%APPDATA%\cafinator\config.toml`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AppConfig {
     /// Keep-awake level: `display` (default) or `system`.
@@ -69,18 +69,18 @@ impl AppConfig {
         #[cfg(windows)]
         {
             if let Ok(appdata) = std::env::var("APPDATA") {
-                return PathBuf::from(appdata).join("caffeine-rs").join("config.toml");
+                return PathBuf::from(appdata).join("cafinator").join("config.toml");
             }
         }
         #[cfg(not(windows))]
         {
             if let Ok(xdg) = std::env::var("XDG_CONFIG_HOME") {
-                return PathBuf::from(xdg).join("caffeine-rs").join("config.toml");
+                return PathBuf::from(xdg).join("cafinator").join("config.toml");
             }
             if let Ok(home) = std::env::var("HOME") {
                 return PathBuf::from(home)
                     .join(".config")
-                    .join("caffeine-rs")
+                    .join("cafinator")
                     .join("config.toml");
             }
         }
@@ -108,7 +108,7 @@ impl AppConfig {
             fs::create_dir_all(parent)
                 .map_err(|e| format!("Failed to create config directory: {}", e))?;
         }
-        let header = "# Caffeine-RS configuration\n\
+        let header = "# Cafinator configuration\n\
                       # mode: \"display\" (keeps screen & PC awake) or \"system\" (keeps PC awake, screen can turn off)\n\
                       # default_duration_minutes: omit or comment out for indefinite on left-click\n\
                       # preset_minutes: quick-select timer presets in the tray menu\n\

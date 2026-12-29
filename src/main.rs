@@ -24,7 +24,7 @@ fn main() {
         Ok(opts) => opts,
         Err(err) => {
             #[cfg(windows)]
-            win_dialog::show_error("Caffeine-RS — Invalid Arguments", &err);
+            win_dialog::show_error("Cafinator — Invalid Arguments", &err);
             #[cfg(not(windows))]
             eprintln!("Error: {}", err);
             std::process::exit(1);
@@ -33,16 +33,16 @@ fn main() {
 
     if cli.show_help {
         #[cfg(windows)]
-        win_dialog::show_error("Caffeine-RS — Help", CliOptions::help_text());
+        win_dialog::show_error("Cafinator — Help", CliOptions::help_text());
         #[cfg(not(windows))]
         print!("{}", CliOptions::help_text());
         return;
     }
 
     if cli.show_version {
-        let ver = format!("caffeine-rs {}", env!("CARGO_PKG_VERSION"));
+        let ver = format!("cafinator {}", env!("CARGO_PKG_VERSION"));
         #[cfg(windows)]
-        win_dialog::show_error("Caffeine-RS — Version", &ver);
+        win_dialog::show_error("Cafinator — Version", &ver);
         #[cfg(not(windows))]
         println!("{}", ver);
         return;
@@ -71,7 +71,7 @@ fn main() {
     #[cfg(windows)]
     {
         if let Err(err) = win_tray::run(state) {
-            win_dialog::show_error("Caffeine-RS — Startup Error", &err);
+            win_dialog::show_error("Cafinator — Startup Error", &err);
             std::process::exit(1);
         }
     }
@@ -79,7 +79,7 @@ fn main() {
     #[cfg(not(windows))]
     {
         println!(
-            "caffeine-rs is designed for Windows (system tray + SetThreadExecutionState).\n\
+            "cafinator is designed for Windows (system tray + SetThreadExecutionState).\n\
              Initial state: {}",
             state.status_line(now)
         );

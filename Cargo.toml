@@ -1,8 +1,8 @@
 [package]
-name = "caffeine-rs"
+name = "cafinator"
 version = "0.1.0"
 edition = "2021"
-description = "A lightweight Windows system tray app in Rust to keep your PC and display awake, inspired by the Caffeine - Keep Awake extension."
+description = "Cafinator — a lightweight Windows system tray app in Rust to keep your PC and display awake, inspired by the Caffeine - Keep Awake extension."
 license = "MIT"
 
 [dependencies]

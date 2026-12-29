@@ -10,13 +10,13 @@ use windows_sys::Win32::System::Registry::{
 };
 
 const RUN_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const VALUE_NAME: &str = "CaffeineRS";
+const VALUE_NAME: &str = "Cafinator";
 
 fn to_wide(s: &str) -> Vec<u16> {
     OsStr::new(s).encode_wide().chain(Some(0)).collect()
 }
 
-/// Returns `true` if `CaffeineRS` is registered in the current user's Windows startup Run key.
+/// Returns `true` if `Cafinator` is registered in the current user's Windows startup Run key.
 pub fn is_enabled() -> bool {
     let subkey = to_wide(RUN_SUBKEY);
     let value_name = to_wide(VALUE_NAME);
@@ -49,7 +49,7 @@ pub fn is_enabled() -> bool {
     }
 }
 
-/// Enables or disables starting Caffeine-RS automatically when Windows signs in.
+/// Enables or disables starting Cafinator automatically when Windows signs in.
 pub fn set_enabled(enable: bool) -> Result<(), String> {
     let subkey = to_wide(RUN_SUBKEY);
     let value_name = to_wide(VALUE_NAME);

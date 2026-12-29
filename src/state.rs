@@ -133,15 +133,15 @@ impl CaffeineState {
     /// Tooltip string for the Windows system tray icon (kept under 127 UTF-16 chars).
     pub fn tooltip(&self, now: Instant) -> String {
         if !self.active {
-            return "Caffeine: Inactive (Click to keep awake)".to_string();
+            return "Cafinator: Inactive (Click to keep awake)".to_string();
         }
         match self.remaining(now) {
             Some(rem) => format!(
-                "Caffeine: Active ({}) - {} left",
+                "Cafinator: Active ({}) - {} left",
                 self.mode.label(),
                 format_countdown(rem)
             ),
-            None => format!("Caffeine: Active ({}) - Indefinite", self.mode.label()),
+            None => format!("Cafinator: Active ({}) - Indefinite", self.mode.label()),
         }
     }
 }
@@ -206,14 +206,14 @@ mod tests {
         let mut state = CaffeineState::new(AppConfig::default());
         assert_eq!(
             state.tooltip(start),
-            "Caffeine: Inactive (Click to keep awake)"
+            "Cafinator: Inactive (Click to keep awake)"
         );
 
         state.set_mode(AwakeMode::System);
         state.activate_for(Duration::from_secs(125), start);
         assert_eq!(
             state.tooltip(start),
-            "Caffeine: Active (System) - 02:05 left"
+            "Cafinator: Active (System) - 02:05 left"
         );
     }
 }
